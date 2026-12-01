@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text Case Converter</title>
+<style>
+body{font-family:Arial;background:#f5f3ff;padding:25px}
+main{max-width:550px;margin:auto;background:white;padding:25px;border-radius:12px}
+textarea{width:100%;height:170px;padding:12px;box-sizing:border-box}
+button{padding:12px;margin:7px 3px;background:#7c3aed;color:white;border:0;border-radius:5px;cursor:pointer}
+#stats{background:#ede9fe;padding:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Text Case Converter</h1>
+<textarea id="input" placeholder="Enter your text here..."></textarea>
+<div>
+<button data-mode="upper">UPPERCASE</button>
+<button data-mode="lower">lowercase</button>
+<button data-mode="title">Title Case</button>
+<button data-mode="sentence">Sentence case</button>
+<button data-mode="reverse">Reverse Case</button>
+</div>
+<textarea id="output" readonly placeholder="Converted text will appear here..."></textarea>
+<button id="copy">Copy Result</button>
+<button id="clear">Clear All</button>
+<div id="stats">Characters: 0 | Words: 0</div>
+<p id="message"></p>
+</main>
+<script>
+const input=document.getElementById("input");
+const output=document.getElementById("output");
+const stats=document.getElementById("stats");
+const message=document.getElementById("message");
+
+function updateStats(){
+const value=input.value.trim();
+stats.textContent="Characters: "+input.value.length+
+" | Words: "+(value?value.split(/\s+/).length:0);
+}
+input.addEventListener("input",updateStats);
+
+function titleCase(text){
+return text.toLowerCase().replace(/\b\w/g,char=>char.toUpperCase());
+}
+document.querySelectorAll("[data-mode]").forEach(button=>{
+button.onclick=()=>{
+const value=input.value;
+const mode=button.dataset.mode;
+if(mode==="upper")output.value=value.toUpperCase();
+if(mode==="lower")output.value=value.toLowerCase();
+if(mode==="title")output.value=titleCase(value);
+if(mode==="sentence"){
+output.value=value.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,
+char=>char.toUpperCase());
+}
+if(mode==="reverse"){
+output.value=[...value].map(char=>
+char===char.toUpperCase()?char.toLowerCase():char.toUpperCase()
+).join("");
+}
+message.textContent="Text converted successfully.";
+};
+});
+document.getElementById("copy").onclick=async()=>{
+try{
+await navigator.clipboard.writeText(output.value);
+message.textContent="Result copied successfully.";
+}catch(e){
+message.textContent="Clipboard unavailable.";
+}
+};
+document.getElementById("clear").onclick=()=>{
+input.value="";
+output.value="";
+message.textContent="";
+updateStats();
+};
+updateStats();
+</script>
+</main>
+</body>
+</html>
