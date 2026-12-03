@@ -10,3 +10,5 @@ A simple tool for converting text cases.
 
 ## Purpose
 To make text conversion quick and easy.
+## Usage
+Enter text and select the desired format to convert its letter case.
