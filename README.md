@@ -12,3 +12,5 @@ A simple tool for converting text cases.
 To make text conversion quick and easy.
 ## Usage
 Enter text and select the desired format to convert its letter case.
+## Project Goals
+Provide convenient text case conversion options.
