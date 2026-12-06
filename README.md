@@ -14,3 +14,6 @@ To make text conversion quick and easy.
 Enter text and select the desired format to convert its letter case.
 ## Project Goals
 Provide convenient text case conversion options.
+## Key Benefits
+- Multiple text formats
+- Quick case conversion
