@@ -17,3 +17,5 @@ Provide convenient text case conversion options.
 ## Key Benefits
 - Multiple text formats
 - Quick case conversion
+## Future Improvements
+- Support more text case styles.
