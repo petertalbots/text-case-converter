@@ -21,3 +21,5 @@ Provide convenient text case conversion options.
 - Support more text case styles.
 ## Usage Tips
 Select the appropriate case format for your document.
+## Maintenance Notes
+Review capitalization and Unicode text handling.
